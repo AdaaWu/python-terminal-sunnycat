@@ -172,22 +172,22 @@ class VirtualPet:
         """顯示寵物狀態"""
         os.system('clear' if os.name == 'posix' else 'cls')
 
-        print("╔" + "═" * 48 + "╗")
-        print(f"║  🐹 {self.name} 的狀態" + " " * (40 - len(self.name) * 2) + "║")
-        print("╠" + "═" * 48 + "╣")
+        print("═" * 50)
+        print(f"  🐹 {self.name} 的狀態")
+        print("═" * 50)
 
         for line in self.get_ascii_art().split('\n'):
             if line:
-                print(f"║{line:^48}║")
+                print(f"  {line}")
 
-        print("╠" + "═" * 48 + "╣")
+        print("─" * 50)
 
         with self.lock:
-            print(f"║  {self.get_status_bar(self.stats.hunger, '🍖 飽足度', reverse=True):<44}║")
-            print(f"║  {self.get_status_bar(self.stats.happiness, '😊 快樂度'):<44}║")
-            print(f"║  {self.get_status_bar(self.stats.energy, '⚡ 體力值'):<44}║")
+            print(f"  {self.get_status_bar(self.stats.hunger, '🍖 飽足度', reverse=True)}")
+            print(f"  {self.get_status_bar(self.stats.happiness, '😊 快樂度')}")
+            print(f"  {self.get_status_bar(self.stats.energy, '⚡ 體力值')}")
 
-        print("╠" + "═" * 48 + "╣")
+        print("─" * 50)
 
         if not self.is_alive:
             msg = "💀 你的寵物已經離開了..."
@@ -196,11 +196,11 @@ class VirtualPet:
         else:
             msg = self._get_mood()
 
-        print(f"║  💬 {msg:<43}║")
+        print(f"  💬 {msg}")
 
-        print("╠" + "═" * 48 + "╣")
-        print("║  指令: [f]餵食 [p]玩耍 [s]睡覺 [w]叫醒 [q]離開  ║")
-        print("╚" + "═" * 48 + "╝")
+        print("─" * 50)
+        print("  指令: [f]餵食 [p]玩耍 [s]睡覺 [w]叫醒 [q]離開")
+        print("═" * 50)
         print("\n請輸入指令: ", end="", flush=True)
 
     def _get_mood(self) -> str:
@@ -341,9 +341,9 @@ class PetGame:
 
     def run(self):
         """啟動遊戲"""
-        print("\n╔" + "═" * 48 + "╗")
-        print("║  🎮 歡迎來到圓滾滾寵物遊戲！                  ║")
-        print("╚" + "═" * 48 + "╝")
+        print("\n" + "═" * 50)
+        print("  🎮 歡迎來到圓滾滾寵物遊戲！")
+        print("═" * 50)
 
         name = input("\n  請為你的圓滾滾寵物取名 (直接按 Enter 使用預設): ").strip()
         if name:
@@ -364,9 +364,9 @@ class PetGame:
                 self.pet.running = False
                 break
 
-        print("\n╔" + "═" * 48 + "╗")
-        print(f"║  👋 再見！感謝照顧 {self.pet.name}！" + " " * (27 - len(self.pet.name) * 2) + "║")
-        print("╚" + "═" * 48 + "╝\n")
+        print("\n" + "═" * 50)
+        print(f"  👋 再見！感謝照顧 {self.pet.name}！")
+        print("═" * 50 + "\n")
 
 
 def main():
